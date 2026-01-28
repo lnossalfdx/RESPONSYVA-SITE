@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsyva — Automação + IA + WhatsApp</title>
+  <meta name="description" content="Responsyva transforma seu WhatsApp em máquina de vendas com IA, automações e integrações." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+</head>
+<body>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a class="logo" href="#top" aria-label="Responsyva">
+        <img src="logo.png" alt="Responsyva" class="logo-img" />
+        Responsyva
+      </a>
+      <div class="nav-menu">
+        <nav class="nav-links" aria-label="Menu principal">
+          <a href="#produtos">Produtos</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#cases">Cases</a>
+          <a href="#precos">Preços</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn primary" href="#precos" aria-label="Comece agora">Comece agora</a>
+        </div>
+      </div>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Automação + IA + WhatsApp</div>
+          <h1>Automação com IA que transforma seu WhatsApp em máquina de vendas.</h1>
+          <p>Atenda 24/7, qualifique leads e integre tudo com CRM e automações inteligentes.</p>
+          <div class="hero-form" aria-label="Conversar com a IA">
+            <a class="btn primary pulse" href="https://wa.me/5547933853142?text=Ol%C3%A1%2C%20estou%20pronto%20para%20entrar%20no%20pr%C3%B3ximo%20n%C3%ADvel!" aria-label="Conversar com a IA no WhatsApp">Conversar com a IA agora</a>
+          </div>
+          <div class="hero-bullets">
+            <div class="bullet"><span class="bullet-icon">⚡</span> Atendimentos simultâneos</div>
+            <div class="bullet"><span class="bullet-icon">🔁</span> Follow-up automático</div>
+            <div class="bullet"><span class="bullet-icon">🔗</span> Integrações</div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="phone-mockup" aria-hidden="true">
+            <div class="phone-screen">
+              <div class="chat-header">
+                <img class="avatar" src="logo.png" alt="Logo Responsyva" />
+                <div>
+                  <strong>Responsyva IA</strong>
+                  <span>Online agora</span>
+                </div>
+              </div>
+              <div class="chat-body" id="chat-sequence">
+                <div class="msg bot intro">Oi! Posso qualificar seus leads agora mesmo.</div>
+                <div class="msg user flow-in">Quero aumentar as vendas no WhatsApp.</div>
+                <div class="msg bot flow-out">Perfeito. Qual é o seu ticket médio?</div>
+                <div class="msg user flow-in">R$ 1.200 e vendemos por consultores.</div>
+                <div class="msg bot flow-out">Show. Em quanto tempo você quer ver resultado?</div>
+                <div class="msg user flow-in">Quero acelerar já neste mês.</div>
+                <div class="msg bot flow-out">Então vamos ligar IA + follow-up automático.</div>
+                <div class="msg user flow-in">Consigo integrar com meu CRM atual?</div>
+                <div class="msg bot flow-out">Sim. Integração pronta e relatórios em tempo real.</div>
+                <div class="msg user flow-in">Legal, adorei. Vou fazer o Pix agora.</div>
+                <div class="msg bot flow-out">Perfeito. Fico no aguardo do comprovante.</div>
+                <a class="msg user doc flow-in" href="#" id="pix-doc" aria-label="Abrir comprovante Pix">
+                  <span>📄 Comprovante_PIX.pdf</span>
+                </a>
+                <div class="msg bot flow-out">Comprovante recebido! Onboarding iniciado.</div>
+                <div class="typing" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flow-pipeline" aria-hidden="true">
+            <div class="flow-node" id="flow-whatsapp">
+              <span class="flow-label">WhatsApp</span>
+            </div>
+            <div class="flow-line">
+              <span class="flow-pulse"></span>
+            </div>
+            <div class="flow-node" id="flow-system">
+              <span class="flow-label">Responsyva</span>
+            </div>
+            <div class="flow-line">
+              <span class="flow-pulse delayed"></span>
+            </div>
+            <div class="flow-node" id="flow-ia">
+              <span class="flow-label">Modelo IA</span>
+            </div>
+            <div class="flow-line">
+              <span class="flow-pulse delayed-2"></span>
+            </div>
+            <div class="flow-node" id="flow-response">
+              <span class="flow-label">Resposta</span>
+            </div>
+            <span class="flow-packet" aria-hidden="true"></span>
+          </div>
+          <div class="flow-status" aria-hidden="true">Processando lead…</div>
+          <div class="hero-glow" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-products" id="produtos">
+      <div class="container">
+        <h2>O que empresas modernas estão usando?</h2>
+        <div class="product-strip">
+          <article class="glass-card">
+            <h3>Responsyva Talk</h3>
+            <p>Centralize o WhatsApp com filas, bots e analytics.</p>
+          </article>
+          <article class="glass-card">
+            <h3>CRM WhatsApp</h3>
+            <p>Pipeline conectado em tempo real ao seu time.</p>
+          </article>
+          <article class="glass-card">
+            <h3>Chatbot WhatsApp</h3>
+            <p>Respostas inteligentes com IA generativa.</p>
+          </article>
+          <article class="glass-card">
+            <h3>Agente IA</h3>
+            <p>Treinado com o DNA da sua empresa.</p>
+          </article>
+          <article class="glass-card">
+            <h3>Integrações & Automações</h3>
+            <p>n8n, webhooks, CRMs e qualquer stack.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-split" id="como-funciona">
+      <div class="container split">
+        <div class="split-copy">
+          <h2>Aumente suas vendas no WhatsApp</h2>
+          <p>Transforme conversas em receita com fluxos inteligentes, agentes IA e mensagens personalizadas.</p>
+          <ul class="feature-list">
+            <li>Dispare campanhas segmentadas em segundos</li>
+            <li>Distribuição automática por equipe e SLA</li>
+            <li>Relatórios em tempo real por canal e origem</li>
+          </ul>
+          <a class="btn primary" href="#">Conheça o Responsyva Talk</a>
+          <div class="stat-pill">
+            <strong data-count="68">0%</strong>
+            <span>mais produtividade média</span>
+          </div>
+        </div>
+        <div class="split-visual">
+          <div class="money-stage">
+            <img src="assets/illustration-talk.svg" alt="Ilustração do Responsyva Talk" class="floaty" />
+            <span class="money-chip chip-1">R$</span>
+            <span class="money-chip chip-2">+</span>
+            <span class="money-chip chip-3">💸</span>
+            <span class="money-chip chip-4">↗</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-split alt">
+      <div class="container split">
+        <div class="split-visual">
+          <div class="crm-board" aria-hidden="true">
+            <div class="crm-col">
+              <h4>Novos</h4>
+              <div class="crm-card">Lead Instagram</div>
+              <div class="crm-card">Lead Site</div>
+              <div class="crm-card">Indicação</div>
+            </div>
+            <div class="crm-col">
+              <h4>Qualificados</h4>
+              <div class="crm-card accent">Call marcada</div>
+              <div class="crm-card">Proposta enviada</div>
+            </div>
+            <div class="crm-col">
+              <h4>Fechados</h4>
+              <div class="crm-card success">Assinou</div>
+            </div>
+          </div>
+        </div>
+        <div class="split-copy">
+          <h2>CRM integrado ao WhatsApp</h2>
+          <p>Organize conversas, etapas e follow-ups sem perder o ritmo.</p>
+          <ul class="feature-list">
+            <li>Pipeline visual com automações por estágio</li>
+            <li>Campos personalizados e scoring inteligente</li>
+            <li>Alertas de follow-up pelo time</li>
+          </ul>
+        </div>
+      </div>  
+    </section>
+
+    <section class="section section-split">
+      <div class="container split">
+        <div class="split-copy">
+          <h2>Agente IA com o DNA da sua empresa</h2>
+          <p>Treinada com seus produtos, regras e tom de voz. Responde com precisão e segurança.</p>
+          <ul class="feature-list">
+            <li>Base de conhecimento auditável</li>
+            <li>Hand-off inteligente para humanos</li>
+            <li>Aprendizado contínuo com feedback</li>
+          </ul>
+          <a class="btn primary" href="#">Ver como funciona</a>
+        </div>
+        <div class="split-visual">
+          <div class="ai-orb" aria-hidden="true">
+            <div class="orb-core"></div>
+            <div class="orb-ring"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-stats" id="cases">
+      <div class="container">
+        <h2>Já ajudamos negócios a irem mais longe</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <strong data-count="420">0</strong>
+            <span>mil conversas automatizadas</span>
+          </div>
+          <div class="stat-card">
+            <strong data-count="38">0%</strong>
+            <span>de aumento médio em conversão</span>
+          </div>
+          <div class="stat-card">
+            <strong data-count="100">0%</strong>
+            <span>dos leads respondidos em 1 min</span>
+          </div>
+        </div>
+        <div class="logo-row">
+          <img src="assets/logo-placeholder-1.png" alt="Logo cliente 1" />
+          <img src="assets/logo-placeholder-2.png" alt="Logo cliente 2" />
+          <img src="assets/logo-placeholder-3.png" alt="Logo cliente 3" />
+          <img src="assets/logo-placeholder-4.png" alt="Logo cliente 4" />
+          <img src="assets/logo-placeholder-5.png" alt="Logo cliente 5" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-values">
+      <div class="container">
+        <h2>Ei, você precisa saber disso…</h2>
+        <div class="values-grid">
+          <article class="glass-card">
+            <h3>Transparência radical</h3>
+            <p>Sem letras miúdas, sem bloqueios escondidos.</p>
+          </article>
+          <article class="glass-card">
+            <h3>Feito por empreendedores</h3>
+            <p>Falamos a língua de quem vende todos os dias.</p>
+          </article>
+          <article class="glass-card">
+            <h3>Dados seguros</h3>
+            <p>Controles rígidos e auditoria constante.</p>
+          </article>
+          <article class="glass-card">
+            <h3>Escala sem fricção</h3>
+            <p>De 1 a 100 agentes sem perder performance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-certificates">
+      <div class="container">
+        <h2>Certificados de segurança e excelência</h2>
+        <p class="section-subtitle">Processos auditáveis, boas práticas e compromisso real com proteção de dados.</p>
+        <div class="cert-grid">
+          <article class="cert-card">
+            <div class="cert-icon" aria-hidden="true">🏅</div>
+            <div class="cert-badge">SOC 2</div>
+            <h3>Controle e conformidade</h3>
+            <p>Monitoramento contínuo, gestão de riscos e trilhas de auditoria.</p>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon" aria-hidden="true">🛡️</div>
+            <div class="cert-badge">ISO 27001</div>
+            <h3>Segurança da informação</h3>
+            <p>Políticas, processos e governança para proteção de dados.</p>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon" aria-hidden="true">✅</div>
+            <div class="cert-badge">LGPD</div>
+            <h3>Privacidade by design</h3>
+            <p>Coleta mínima, consentimento e transparência de uso.</p>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon" aria-hidden="true">📜</div>
+            <div class="cert-badge">PCI DSS</div>
+            <h3>Operação confiável</h3>
+            <p>Camadas de segurança para dados sensíveis e transações.</p>
+          </article>
+        </div>
+        <div class="cert-note">Certificações e práticas ilustrativas para demonstração.</div>
+      </div>
+    </section>
+
+    <section class="section section-pricing" id="precos">
+      <div class="container">
+        <div class="pricing-header">
+          <h2>Coloque seu atendimento no próximo nível</h2>
+          <p>Sem pegadinhas. Você escolhe o que usar.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card highlight single">
+            <div class="badge">Plano custom</div>
+            <h3>Responsyva Enterprise</h3>
+            <p class="price">Sob consulta</p>
+            <ul>
+              <li>Operação omnichannel</li>
+              <li>Agentes e números sob medida</li>
+              <li>Agente IA treinado no seu DNA</li>
+              <li>Integrações ilimitadas + SLA dedicado</li>
+            </ul>
+            <a class="btn primary" href="https://wa.me/5547933853142?text=Ol%C3%A1%2C%20estou%20pronto%20para%20entrar%20no%20pr%C3%B3ximo%20n%C3%ADvel!">Falar com a equipe</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq">
+      <div class="container">
+        <h2>Perguntas frequentes</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Preciso de equipe técnica para usar a Responsyva?</summary>
+            <p>Não. Você configura fluxos e integrações com poucos cliques. Nosso time ajuda na ativação.</p>
+          </details>
+          <details>
+            <summary>Como funciona o Agente IA?</summary>
+            <p>Ele aprende com sua base, regras e tom de voz. Você controla o que ele responde.</p>
+          </details>
+          <details>
+            <summary>Posso integrar com meu CRM atual?</summary>
+            <p>Sim. Temos conectores nativos e webhooks para qualquer plataforma.</p>
+          </details>
+          <details>
+            <summary>Existe teste gratuito?</summary>
+            <p>Não. Oferecemos uma demo guiada e proposta sob medida.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo small">
+          <img src="logo.png" alt="Responsyva" class="logo-img" />
+          Responsyva
+        </div>
+        <p>Automação e IA para escalar conversas com performance.</p>
+      </div>
+      <div>
+        <h4>Produtos</h4>
+        <a href="#">Responsyva Talk</a>
+        <a href="#">CRM WhatsApp</a>
+        <a href="#">Agente IA</a>
+        <a href="#">Integrações</a>
+      </div>
+      <div>
+        <h4>Para empresas</h4>
+        <a href="#">Cases</a>
+        <a href="#">Preços</a>
+        <a href="#">Segurança</a>
+        <a href="#">Parcerias</a>
+      </div>
+      <div>
+        <h4>Recursos</h4>
+        <a href="#">Blog</a>
+        <a href="#">Central de ajuda</a>
+        <a href="#">Status</a>
+        <a href="#">Roadmap</a>
+      </div>
+      <div>
+        <h4>Suporte</h4>
+        <a href="#">Contato</a>
+        <a href="https://wa.me/5547933853142?text=Ol%C3%A1%2C%20estou%20pronto%20para%20entrar%20no%20pr%C3%B3ximo%20n%C3%ADvel!">WhatsApp</a>
+        <a href="#">Termos</a>
+        <a href="#">Privacidade</a>
+      </div>
+    </div>
+    <div class="footer-bottom">Responsyva © 2026</div>
+  </footer>
+
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+    <p>Usamos cookies para melhorar sua experiência e gerar insights de uso.</p>
+    <button class="btn primary" id="cookie-accept">Entendi</button>
+  </div>
+
+  <div class="modal" id="pix-modal" role="dialog" aria-modal="true" aria-label="Comprovante Pix">
+    <div class="modal-content">
+      <button class="modal-close" id="pix-close" aria-label="Fechar">✕</button>
+      <div class="modal-body">
+        <div class="pdf-card">
+          <div class="pdf-icon">PDF</div>
+          <div>
+            <strong>Comprovante_PIX.pdf</strong>
+            <p>kkk, curioso 👀</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
